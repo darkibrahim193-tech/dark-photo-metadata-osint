@@ -47,10 +47,10 @@ you were and when — check before you share.
 |------|--------------|
 | Real EXIF reading | Camera make & model, lens, software, DateTimeOriginal, exposure, ISO, focal length, image size — read with Pillow, never invented |
 | GPS + OSINT | DMS coordinates converted to decimal degrees, Google Maps link, and a place name via OpenStreetMap Nominatim (fixed host only, TLS verify ON) |
-| Privacy risk score | 0–100 + grade A+–F + verdict, with a plain-language explanation of what each finding leaks (English + Bengali) |
+| Privacy risk score | 0–100 + grade A+–F + verdict, with a plain-language explanation of what each finding leaks (in plain English) |
 | --strip | Writes a cleaned copy of the photo WITHOUT any metadata — safe to share |
 | Reports | Rich terminal report, plain-text report and JSON report (`--json`, `--output report.json`) |
-| Menu + CLI | Interactive menu (Bengali + English) or one-command CLI scan |
+| Menu + CLI | Interactive menu or one-command CLI scan |
 | Offline mode | `--no-geocode` skips the network lookup completely |
 
 ## Installation

@@ -22,7 +22,7 @@ What it does (real code, no demo data):
     of the photo WITHOUT any metadata.
 
 Ethical use only: analyze only photos you own or have permission
-to analyze. / শুধুমাত্র নিজের বা অনুমতি পাওয়া ছবি বিশ্লেষণ করুন।
+to analyze.
 """
 
 import argparse
@@ -343,28 +343,18 @@ def maps_link(latitude, longitude):
 
 
 # ---------------------------------------------------------------- scoring
-# Each finding: (key, points, English text, Bengali text)
+# Each finding: (key, points, English text)
 RISK_RULES = [
-    ("gps", 40, "GPS coordinates present — anyone can find where this photo was taken",
-     "GPS কোঅর্ডিনেট আছে — যে কেউ জানতে পারবে ছবিটা কোথায় তোলা"),
-    ("datetime", 15, "Exact date & time present — reveals when and in what order photos were taken",
-     "সঠিক তারিখ ও সময় আছে — কখন ছবি তোলা হয়েছে তা বোঝা যায়"),
-    ("device", 10, "Camera make & model present — identifies the exact device",
-     "ক্যামেরার মডেল আছে — কোন ডিভাইসে তোলা তা চেনা যায়"),
-    ("software", 5, "Editing software recorded — reveals the tools used",
-     "এডিটিং সফটওয়্যারের নাম আছে"),
-    ("serial", 15, "Device / lens serial number present — a unique device fingerprint",
-     "ডিভাইসের সিরিয়াল নম্বর আছে — ডিভাইস চেনার আঙুলের ছাপ"),
-    ("makernote", 10, "MakerNote present — may hide extra device data",
-     "MakerNote আছে — ভেতরে আরও ডিভাইসের তথ্য থাকতে পারে"),
-    ("thumbnail", 10, "Embedded thumbnail present — a small copy of the photo hides inside the file",
-     "ভেতরে ছোট থাম্বনেইল ছবি আছে"),
-    ("artist", 5, "Artist / author name present — reveals who took the photo",
-     "লেখকের নাম আছে — কে ছবি তুলেছে তা বোঝা যায়"),
-    ("comment", 5, "User comment / keywords present — may contain private notes",
-     "মন্তব্য বা কীওয়ার্ড আছে — ব্যক্তিগত তথ্য থাকতে পারে"),
-    ("xmp", 5, "XMP data present — may contain extra history",
-     "XMP ডেটা আছে — আরও তথ্য থাকতে পারে"),
+    ("gps", 40, "GPS coordinates present — anyone can find where this photo was taken"),
+    ("datetime", 15, "Exact date & time present — reveals when and in what order photos were taken"),
+    ("device", 10, "Camera make & model present — identifies the exact device"),
+    ("software", 5, "Editing software recorded — reveals the tools used"),
+    ("serial", 15, "Device / lens serial number present — a unique device fingerprint"),
+    ("makernote", 10, "MakerNote present — may hide extra device data"),
+    ("thumbnail", 10, "Embedded thumbnail present — a small copy of the photo hides inside the file"),
+    ("artist", 5, "Artist / author name present — reveals who took the photo"),
+    ("comment", 5, "User comment / keywords present — may contain private notes"),
+    ("xmp", 5, "XMP data present — may contain extra history"),
 ]
 
 
@@ -381,11 +371,11 @@ def analyze(metadata, place_name=None, geocode_available=True):
         nonlocal score
         if not condition:
             return
-        for rule_key, points, text_en, text_bn in RISK_RULES:
+        for rule_key, points, text_en in RISK_RULES:
             if rule_key == key:
                 score += points
                 findings.append({"key": key, "points": points,
-                                 "text": text_en, "text_bn": text_bn})
+                                 "text": text_en})
                 return
 
     add("gps", metadata.get("latitude") is not None
@@ -564,7 +554,6 @@ def display_report(report):
     out(f"Verdict : {risk['verdict']}", style="bold red" if risk["score"] >= 40 else "green")
     for item in risk["findings"]:
         out(f"  -{item['points']:>3}  {item['text']}")
-        out(f"         {item['text_bn']}", style="dim")
     if not risk["findings"]:
         out("  No privacy findings — this photo is clean.", style="green")
     out("")
@@ -591,13 +580,13 @@ def analyze_photo(path, do_geocode=True, verbose=True):
 # ---------------------------------------------------------------- menu / CLI
 def show_help():
     show_banner()
-    out("Usage / ব্যবহার:", style="bold white")
+    out("Usage", style="bold white")
     out("  1. Analyze a photo file")
     out("  2. Strip metadata (clean copy without EXIF)")
     out("  3. About this tool")
     out("  4. Exit")
     out("")
-    out("CLI examples / কমান্ড লাইন:", style="bold white")
+    out("CLI examples", style="bold white")
     out("  python3 main.py photo.jpg")
     out("  python3 main.py photo.jpg --json")
     out("  python3 main.py photo.jpg --output report.json")
@@ -611,8 +600,6 @@ def show_about():
     out("Reads the real metadata hidden inside a photo — camera,")
     out("GPS location, date & time — and scores the privacy risk.")
     out("")
-    out("ছবির ভেতরে লুকানো আসল মেটাডেটা পড়ে — ক্যামেরা, GPS")
-    out("লোকেশন, তারিখ ও সময় — আর গোপনীয়তার ঝুঁকির স্কোর দেয়।")
     out("")
     out(f"Developer : {DEVELOPER} ({DEVELOPER_TITLE})")
     out(f"Ordered by {ORDERED_BY}")
@@ -629,12 +616,12 @@ def run_menu():
     while True:
         show_help()
         try:
-            choice = input("Choose an option (1-4) / পছন্দ করুন: ").strip()
+            choice = input("Choose an option (1-4)").strip()
         except (EOFError, KeyboardInterrupt):
-            out("\nGoodbye! / বিদায়!")
+            out("\nGoodbye!")
             return 0
         if choice == "1":
-            path = input("Photo file path / ছবির ফাইলের পথ: ").strip().strip('"').strip("'")
+            path = input("Photo file path").strip().strip('"').strip("'")
             if not path:
                 out("No file given.", style="red")
                 continue
@@ -643,20 +630,19 @@ def run_menu():
             except Exception as exc:
                 out(f"Error: {exc}", style="red")
         elif choice == "2":
-            path = input("Photo file path / ছবির ফাইলের পথ: ").strip().strip('"').strip("'")
+            path = input("Photo file path").strip().strip('"').strip("'")
             if not path:
                 out("No file given.", style="red")
                 continue
             try:
                 cleaned = strip_metadata(path)
                 out(f"Cleaned copy saved (no metadata): {cleaned}", style="green")
-                out("পরিষ্কার কপি তৈরি হয়েছে — এতে কোনো মেটাডেটা নেই।", style="green")
             except Exception as exc:
                 out(f"Error: {exc}", style="red")
         elif choice == "3":
             show_about()
         elif choice == "4":
-            out("Goodbye! / বিদায়!")
+            out("Goodbye!")
             return 0
         else:
             out("Invalid choice. Please choose 1-4.", style="red")
@@ -700,7 +686,6 @@ def main(argv=None):
             out(f"Error: {exc}", style="red")
             return 1
         out(f"Cleaned copy saved (no metadata): {cleaned}", style="green")
-        out("পরিষ্কার কপি তৈরি হয়েছে — এতে কোনো মেটাডেটা নেই।", style="green")
         return 0
 
     show_banner()

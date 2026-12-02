@@ -1,5 +1,10 @@
 # Changelog — DARK PHOTO METADATA OSINT
 
+## Unreleased
+
+- Removed all Bengali text from the tool — menus, findings, prompts
+  and messages are now English-only.
+
 ## v4.0.4 — 2026-12-02
 
 - Initial release, ordered by DRAK HEX (teacher of DARK IBRAHIM).
