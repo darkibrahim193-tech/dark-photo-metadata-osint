@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+*_clean.jpg
+*_clean.jpeg
+*_clean.png
+report.json
+report.txt
+.DS_Store
